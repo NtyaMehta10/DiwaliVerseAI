@@ -16,8 +16,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 <Link href="/dashboard/memes" className="hover:text-diwali-ivory transition-colors">Memes</Link>
                 <Link href="/learn" className="hover:text-diwali-ivory transition-colors">Learn</Link>
              </nav>
-             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-diwali-ivory">
-                Sign Out
+             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-diwali-ivory" asChild>
+                <Link href="/">Back to Home</Link>
              </Button>
           </div>
         </div>

@@ -28,11 +28,8 @@ export default function LandingPage() {
           <Link href="#about" className="hover:text-diwali-ivory transition-colors">About</Link>
         </div>
         <div className="flex gap-4 items-center">
-          <Link href="/login" className="text-sm font-light text-diwali-ivory hover:text-diwali-antique-gold transition-colors hidden sm:block">
-            Sign In
-          </Link>
           <Button variant="outline" className="border-diwali-antique-gold/30 text-diwali-antique-gold hover:bg-diwali-antique-gold/10" asChild>
-            <Link href="/register">Enter DiwaliVerse</Link>
+            <Link href="/dashboard">Enter DiwaliVerse</Link>
           </Button>
         </div>
       </nav>
@@ -66,7 +63,7 @@ export default function LandingPage() {
 
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <Button size="lg" className="bg-diwali-antique-gold text-background hover:bg-diwali-gold w-full sm:w-auto" asChild>
-              <Link href="/register">Explore DiwaliVerse <ChevronRight className="ml-2 w-4 h-4" /></Link>
+              <Link href="/dashboard">Explore DiwaliVerse <ChevronRight className="ml-2 w-4 h-4" /></Link>
             </Button>
             <Button size="lg" variant="outline" className="border-diwali-ivory/20 text-diwali-ivory hover:bg-diwali-ivory/5 w-full sm:w-auto" asChild>
               <Link href="#create">Create Something</Link>
@@ -196,7 +193,7 @@ export default function LandingPage() {
           </h2>
           <div className="mt-12">
             <Button size="lg" className="bg-diwali-antique-gold text-background hover:bg-diwali-gold h-14 px-12 text-lg" asChild>
-              <Link href="/register">Enter DiwaliVerse</Link>
+              <Link href="/dashboard">Enter DiwaliVerse</Link>
             </Button>
           </div>
         </div>
