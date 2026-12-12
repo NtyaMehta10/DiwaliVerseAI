@@ -1,20 +1,8 @@
-"use client"
-
-import { motion } from "framer-motion"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Sparkles, MessageSquare, BookOpen, ChevronRight } from "lucide-react"
 
 export default function LandingPage() {
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1 } }
-  };
-
-  const stagger = {
-    visible: { transition: { staggerChildren: 0.1 } }
-  };
-
   return (
     <div className="min-h-screen selection:bg-diwali-antique-gold selection:text-background flex flex-col">
       {/* Elegant Minimal Navigation */}
@@ -42,37 +30,32 @@ export default function LandingPage() {
         {/* Subtle background glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-diwali-antique-gold/5 via-background to-background pointer-events-none" />
 
-        <motion.div
-          className="relative z-10 text-center max-w-4xl mx-auto"
-          initial="hidden"
-          animate="visible"
-          variants={stagger}
-        >
-          <motion.div variants={fadeUp} className="mb-6 flex items-center justify-center gap-3 text-diwali-antique-gold/80 text-sm tracking-[0.2em] font-light">
+        <div className="relative z-10 text-center max-w-4xl mx-auto">
+          <div className="hero-fade-up mb-6 flex items-center justify-center gap-3 text-diwali-antique-gold/80 text-sm tracking-[0.2em] font-light">
             <span className="w-8 h-[1px] bg-diwali-antique-gold/40" />
             DIGITAL FESTIVAL EXPERIENCE
             <span className="w-8 h-[1px] bg-diwali-antique-gold/40" />
-          </motion.div>
+          </div>
 
-          <motion.h1 variants={fadeUp} className="font-serif text-6xl md:text-7xl lg:text-8xl leading-[1.1] text-diwali-ivory mb-8">
+          <h1 className="hero-fade-up hero-delay-1 font-serif text-6xl md:text-7xl lg:text-8xl leading-[1.1] text-diwali-ivory mb-8">
             <span className="block">A New Way</span>
             <span className="block text-gradient-gold">to Experience</span>
             <span className="block">Diwali.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p variants={fadeUp} className="text-lg md:text-xl text-muted-foreground font-light max-w-2xl mx-auto mb-12 leading-relaxed">
+          <p className="hero-fade-up hero-delay-2 text-lg md:text-xl text-muted-foreground font-light max-w-2xl mx-auto mb-12 leading-relaxed">
             Celebrate the festival of lights with AI-crafted greetings, culturally resonant memes, and an interactive journey through regional traditions.
-          </motion.p>
+          </p>
 
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <div className="hero-fade-up hero-delay-3 flex flex-col sm:flex-row gap-6 justify-center items-center">
             <Button size="lg" className="bg-diwali-antique-gold text-background hover:bg-diwali-gold w-full sm:w-auto" asChild>
               <Link href="/register">Explore DiwaliVerse <ChevronRight className="ml-2 w-4 h-4" /></Link>
             </Button>
             <Button size="lg" variant="outline" className="border-diwali-ivory/20 text-diwali-ivory hover:bg-diwali-ivory/5 w-full sm:w-auto" asChild>
               <Link href="#create">Create Something</Link>
             </Button>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </section>
 
       {/* Editorial Introduction */}
@@ -176,7 +159,7 @@ export default function LandingPage() {
 
       {/* Cultural Storytelling Statement */}
       <section className="py-40 px-6 md:px-12 bg-background relative flex items-center justify-center text-center">
-         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] pointer-events-none" />
+         <div className="absolute inset-0 opacity-10 bg-stardust-texture pointer-events-none" />
          <div className="max-w-4xl mx-auto space-y-8 relative z-10">
             <h2 className="font-serif text-3xl md:text-5xl text-diwali-ivory leading-tight italic">
               &quot;Many regions.<br/>Many traditions.<br/>One celebration.&quot;
