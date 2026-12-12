@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Inter, Cinzel } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/Providers";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const cormorant = Cormorant_Garamond({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-cormorant"
+  variable: "--font-inter",
+});
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cinzel",
 });
 
 export const metadata: Metadata = {
-  title: "DiwaliVerse AI",
-  description: "Celebrate. Create. Learn. Laugh.",
+  title: "Swarna Deepotsav — Aethon Labs",
+  description:
+    "Swarna Deepotsav — a living royal palace of light, art, play, learning, and wishes by Aethon Labs.",
 };
 
 export default function RootLayout({
@@ -22,8 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${cormorant.variable} font-sans bg-background text-foreground antialiased selection:bg-diwali-gold selection:text-background`}>
-        <Providers>{children}</Providers>
+      <body
+        className={`${inter.variable} ${cinzel.variable} font-sans bg-royal-bg text-[#f3ede2] antialiased selection:bg-gold/30 selection:text-gold-light`}
+      >
+        {children}
       </body>
     </html>
   );

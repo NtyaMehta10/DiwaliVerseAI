@@ -4,75 +4,207 @@
 
 @layer base {
   :root {
-    --background: 24 10% 4%; /* #0A0908 approx */
-    --foreground: 60 100% 97%; /* warm ivory */
+    --background: 263 40% 4%; /* #09060e dark royal night */
+    --foreground: 39 40% 92%; /* #f3ede2 warm ivory */
 
-    --card: 24 10% 6%;
-    --card-foreground: 60 100% 97%;
+    --card: 263 39% 9%; /* #120c1c royal surface */
+    --card-foreground: 39 40% 92%;
 
-    --popover: 24 10% 6%;
-    --popover-foreground: 60 100% 97%;
+    --popover: 263 39% 9%;
+    --popover-foreground: 39 40% 92%;
 
-    --primary: 46 65% 52%; /* antique gold #D4AF37 */
-    --primary-foreground: 24 10% 4%;
+    --primary: 40 62% 63%; /* #dbb464 antique gold */
+    --primary-foreground: 263 40% 4%;
 
-    --secondary: 0 100% 25%; /* maroon */
-    --secondary-foreground: 60 100% 97%;
+    --secondary: 345 48% 26%; /* royal crimson */
+    --secondary-foreground: 39 40% 92%;
 
-    --muted: 24 10% 12%;
-    --muted-foreground: 45 10% 60%;
+    --muted: 263 30% 14%;
+    --muted-foreground: 37 24% 68%; /* #c1ad91 readable warm muted ivory */
 
-    --accent: 46 65% 52%;
-    --accent-foreground: 24 10% 4%;
+    --accent: 40 62% 63%;
+    --accent-foreground: 263 40% 4%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 60 100% 97%;
+    --destructive-foreground: 39 40% 92%;
 
-    --border: 24 10% 15%;
-    --input: 24 10% 15%;
-    --ring: 46 65% 52%;
+    --border: 40 36% 24%;
+    --input: 40 36% 24%;
+    --ring: 42 78% 80%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: #09060e;
+    background-image:
+      radial-gradient(
+        circle at 72% 48%,
+        rgba(112, 68, 28, 0.22) 0%,
+        rgba(28, 16, 42, 0.4) 38%,
+        rgba(9, 6, 14, 1) 75%
+      ),
+      radial-gradient(
+        circle at 18% 35%,
+        rgba(45, 24, 66, 0.28) 0%,
+        transparent 55%
+      );
+    background-attachment: fixed;
+    color: #f3ede2;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #f5dca4;
+    outline-offset: 3px;
   }
 }
 
-/* Subtle cinematic effects */
+/* Unified Swarna Deepotsav visual utilities */
+.gold-gradient-text {
+  background: linear-gradient(180deg, #fbe8b6 0%, #e0b764 55%, #b88b3a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gold-pill-btn {
+  background: linear-gradient(180deg, #ecc97b 0%, #cfa149 100%);
+  box-shadow:
+    0 0 24px rgba(219, 180, 100, 0.28),
+    inset 0 1px 0 rgba(255, 248, 225, 0.6);
+  color: #09060e;
+}
+
+.gold-pill-btn:hover {
+  background: linear-gradient(180deg, #f3d58d 0%, #d9ac54 100%);
+  box-shadow:
+    0 0 32px rgba(219, 180, 100, 0.45),
+    inset 0 1px 0 rgba(255, 248, 225, 0.8);
+}
+
+.glass-dock {
+  background: rgba(16, 11, 24, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(219, 180, 100, 0.14);
+}
+
+.royal-card {
+  background: linear-gradient(145deg, rgba(24, 16, 36, 0.92), rgba(12, 8, 19, 0.96));
+  border: 1px solid rgba(219, 180, 100, 0.24);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(245, 220, 164, 0.08);
+}
+
 .cinematic-shadow {
-  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.55);
 }
 
 .glow-subtle {
-  box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 40px -10px rgba(219, 180, 100, 0.18);
 }
 
 .text-gradient-gold {
-  @apply bg-clip-text text-transparent bg-gradient-to-br from-diwali-ivory via-diwali-antique-gold to-diwali-gold-dark;
-}
-
-.editorial-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 768px) {
-  .editorial-layout {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-[#fbe8b6] via-[#dbb464] to-[#9b7b3e];
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(18, 12, 28, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(219, 180, 100, 0.16);
+}
+
+@keyframes gentleFlicker {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.diya-flame {
+  transform-origin: center bottom;
+  animation: gentleFlicker 3.2s ease-in-out infinite;
+}
+
+/* 3D Royal Envelope animation */
+.swarna-envelope {
+  position: relative;
+  border: 1px solid #efcc7d;
+  box-shadow:
+    0 25px 85px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 7px rgba(201, 155, 82, 0.3);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.swarna-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(239, 207, 135, 0.4);
+  pointer-events: none;
+}
+
+.swarna-envelope::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 48%;
+  background: linear-gradient(135deg, #9b3444, #57152c);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid #f2cb7a;
+  transform-origin: top;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+  z-index: 3;
+}
+
+.swarna-envelope.open::after {
+  transform: rotateX(180deg);
+}
+
+.swarna-envelope .swarna-cardface {
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transform: translateY(36px);
+}
+
+.swarna-envelope.open .swarna-cardface {
+  transform: translateY(-16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
