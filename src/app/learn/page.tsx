@@ -1,41 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { BookOpen, CheckCircle2, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SiteHeader } from "@/components/SiteHeader"
+import { DIWALI_DAYS } from "@/lib/diwali-days"
 
-const TIMELINE = [
-  {
-    day: "Day 1",
-    title: "Dhanteras",
-    description: "The festival begins with Dhanteras, dedicated to wealth and prosperity. Homes are cleaned, and it is considered auspicious to buy gold, silver, or new utensils.",
-    region: "Across India",
-  },
-  {
-    day: "Day 2",
-    title: "Naraka Chaturdashi / Choti Diwali",
-    description: "Celebrated to mark the defeat of the demon Narakasura by Lord Krishna. Early morning oil baths and the lighting of the first few diyas are traditional.",
-    region: "Especially significant in South India and Maharashtra",
-  },
-  {
-    day: "Day 3",
-    title: "Lakshmi Puja / Diwali",
-    description: "The main day of the festival. Families gather for Lakshmi Puja to invite the Goddess of Wealth into their homes, followed by feasts and fireworks.",
-    region: "Across India",
-  },
-  {
-    day: "Day 4",
-    title: "Govardhan Puja / Padwa",
-    description: "Commemorates Lord Krishna lifting Mount Govardhan. In some regions, it is celebrated as the start of the new financial year or as a celebration of marital devotion.",
-    region: "North and West India",
-  },
-  {
-    day: "Day 5",
-    title: "Bhai Dooj",
-    description: "The final day honors the bond between brothers and sisters. Sisters pray for their brothers' long and happy lives and apply a protective tilak on their foreheads.",
-    region: "Across India",
-  }
+const LEARN_NAV_LINKS = [
+  { label: "Greetings", href: "/dashboard/greetings" },
+  { label: "Memes", href: "/dashboard/memes" },
+  { label: "Learn", href: "/learn" },
 ]
 
 const QUIZ_QUESTIONS = [
@@ -90,25 +64,14 @@ export default function LearnHubPage() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-diwali-maroon selection:text-background flex flex-col">
       {/* Elegant Minimal Navigation */}
-      <nav className="border-b border-white/5 bg-background/50 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/dashboard" className="font-serif text-xl tracking-wide text-diwali-ivory hover:opacity-80 transition-opacity">
-            DiwaliVerse<span className="text-diwali-antique-gold text-xs font-sans tracking-normal ml-1">AI</span>
-          </Link>
-          <div className="flex items-center gap-4">
-             <nav className="hidden md:flex gap-6 text-sm font-light text-muted-foreground mr-4">
-                <Link href="/dashboard/greetings" className="hover:text-diwali-ivory transition-colors">Greetings</Link>
-                <Link href="/dashboard/memes" className="hover:text-diwali-ivory transition-colors">Memes</Link>
-                <Link href="/learn" className="text-diwali-ivory border-b border-diwali-antique-gold/50 pb-1">Learn</Link>
-             </nav>
-             <Button variant="outline" size="sm" className="border-diwali-antique-gold/30 text-diwali-antique-gold hover:bg-diwali-antique-gold/10" asChild>
-                <Link href="/dashboard">Dashboard</Link>
-             </Button>
-          </div>
-        </div>
-      </nav>
+      <SiteHeader
+        variant="app"
+        brandHref="/dashboard"
+        navLinks={LEARN_NAV_LINKS}
+        primaryAction={{ label: "Dashboard", href: "/dashboard", variant: "outline" }}
+      />
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-6 py-16 animate-in fade-in duration-700">
+      <main id="main-content" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-6 py-16 animate-in fade-in duration-700 focus:outline-none">
 
         {/* Header */}
         <section className="text-center max-w-3xl mx-auto mb-24">
@@ -128,7 +91,7 @@ export default function LearnHubPage() {
            <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-diwali-maroon/20 to-transparent" />
 
            <div className="space-y-16">
-             {TIMELINE.map((item, idx) => (
+             {DIWALI_DAYS.map((item, idx) => (
                <div key={item.day} className={`relative flex flex-col md:flex-row gap-8 md:gap-16 ${idx % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
 
                   {/* Timeline Dot */}
