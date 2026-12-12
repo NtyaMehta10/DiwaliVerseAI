@@ -155,7 +155,7 @@ export default function LandingPage() {
             <div className="order-2 md:order-1 grid grid-cols-2 gap-4">
                {['Dhanteras', 'Lakshmi Puja', 'Govardhan Puja', 'Bhai Dooj'].map((day, i) => (
                  <div key={day} className="glass-panel p-6 border-white/5 hover:border-diwali-antique-gold/30 transition-colors cursor-default">
-                    <div className="text-diwali-antique-gold/40 text-xs tracking-widest mb-2">DAY 0{i+1}</div>
+                    <div className="text-diwali-antique-gold/70 text-xs tracking-widest mb-2">DAY 0{i+1}</div>
                     <div className="font-serif text-xl text-diwali-ivory">{day}</div>
                  </div>
                ))}
