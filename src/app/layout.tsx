@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { SkipLink } from "@/components/SkipLink";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cormorant = Cormorant_Garamond({
@@ -23,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${inter.variable} ${cormorant.variable} font-sans bg-background text-foreground antialiased selection:bg-diwali-gold selection:text-background`}>
+        <SkipLink />
         <Providers>{children}</Providers>
       </body>
     </html>

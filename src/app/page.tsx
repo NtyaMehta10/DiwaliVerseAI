@@ -4,6 +4,14 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Sparkles, MessageSquare, BookOpen, ChevronRight } from "lucide-react"
+import { SiteHeader } from "@/components/SiteHeader"
+import { DIWALI_DAYS } from "@/lib/diwali-days"
+
+const LANDING_NAV_LINKS = [
+  { label: "Create", href: "#create" },
+  { label: "Learn", href: "#learn" },
+  { label: "About", href: "#about" },
+]
 
 export default function LandingPage() {
   const fadeUp = {
@@ -18,25 +26,15 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen selection:bg-diwali-antique-gold selection:text-background flex flex-col">
       {/* Elegant Minimal Navigation */}
-      <nav className="fixed top-0 w-full z-50 glass-panel border-b-0 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center">
-        <div className="font-serif text-xl md:text-2xl tracking-wide text-diwali-ivory">
-          DiwaliVerse<span className="text-diwali-antique-gold text-sm font-sans tracking-normal ml-1">AI</span>
-        </div>
-        <div className="hidden md:flex gap-8 text-sm font-light text-muted-foreground">
-          <Link href="#create" className="hover:text-diwali-ivory transition-colors">Create</Link>
-          <Link href="#learn" className="hover:text-diwali-ivory transition-colors">Learn</Link>
-          <Link href="#about" className="hover:text-diwali-ivory transition-colors">About</Link>
-        </div>
-        <div className="flex gap-4 items-center">
-          <Link href="/login" className="text-sm font-light text-diwali-ivory hover:text-diwali-antique-gold transition-colors hidden sm:block">
-            Sign In
-          </Link>
-          <Button variant="outline" className="border-diwali-antique-gold/30 text-diwali-antique-gold hover:bg-diwali-antique-gold/10" asChild>
-            <Link href="/register">Enter DiwaliVerse</Link>
-          </Button>
-        </div>
-      </nav>
+      <SiteHeader
+        variant="landing"
+        brandHref="/"
+        navLinks={LANDING_NAV_LINKS}
+        secondaryLink={{ label: "Sign In", href: "/login" }}
+        primaryAction={{ label: "Enter DiwaliVerse", href: "/register", variant: "outline" }}
+      />
 
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden pt-20">
         {/* Subtle background glow */}
@@ -152,11 +150,14 @@ export default function LandingPage() {
         <div id="learn" className="py-32 px-6 md:px-12 bg-[#0d0c0a] relative overflow-hidden">
           <div className="absolute right-0 top-0 w-1/3 h-full bg-[radial-gradient(ellipse_at_right,_var(--tw-gradient-stops))] from-diwali-antique-gold/5 to-transparent pointer-events-none" />
           <div className="max-w-6xl mx-auto editorial-layout relative z-10">
-            <div className="order-2 md:order-1 grid grid-cols-2 gap-4">
-               {['Dhanteras', 'Lakshmi Puja', 'Govardhan Puja', 'Bhai Dooj'].map((day, i) => (
-                 <div key={day} className="glass-panel p-6 border-white/5 hover:border-diwali-antique-gold/30 transition-colors cursor-default">
-                    <div className="text-diwali-antique-gold/40 text-xs tracking-widest mb-2">DAY 0{i+1}</div>
-                    <div className="font-serif text-xl text-diwali-ivory">{day}</div>
+            <div className="order-2 md:order-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+               {DIWALI_DAYS.map((day, i) => (
+                 <div
+                   key={day.day}
+                   className={`glass-panel p-6 border-white/5 hover:border-diwali-antique-gold/30 transition-colors cursor-default ${i === DIWALI_DAYS.length - 1 ? "sm:col-span-2" : ""}`}
+                 >
+                    <div className="text-diwali-antique-gold text-xs tracking-widest mb-2">{day.dayLabel}</div>
+                    <div className="font-serif text-xl text-diwali-ivory">{day.shortTitle}</div>
                  </div>
                ))}
             </div>
@@ -201,6 +202,7 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Premium Minimal Footer */}
       <footer className="py-12 px-6 md:px-12 border-t border-white/5 bg-background">
@@ -210,11 +212,8 @@ export default function LandingPage() {
             <div className="text-muted-foreground text-sm font-light tracking-wide">Celebrate. Create. Learn. Laugh.</div>
           </div>
           <div className="flex gap-6 text-sm font-light text-muted-foreground">
-            <Link href="/dashboard/greetings" className="hover:text-diwali-ivory transition-colors">Create</Link>
-            <Link href="/learn" className="hover:text-diwali-ivory transition-colors">Learn</Link>
-            <span className="opacity-30">|</span>
-            <span className="hover:text-diwali-ivory transition-colors cursor-not-allowed">Privacy</span>
-            <span className="hover:text-diwali-ivory transition-colors cursor-not-allowed">Terms</span>
+            <Link href="/dashboard/greetings" className="hover:text-diwali-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diwali-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm">Create</Link>
+            <Link href="/learn" className="hover:text-diwali-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diwali-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm">Learn</Link>
           </div>
         </div>
       </footer>
